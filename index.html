@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    color: #5a2a2a;
+    text-align: center;
+    overflow: hidden;
+}
+
+.screen {
+    position: absolute;
+    width: 100%;
+    height: 100vh;
+    padding: 40px;
+    box-sizing: border-box;
+    display: none;
+}
+
+.active {
+    display: block;
+}
+
+h1 {
+    margin-top: 22vh;
+    font-weight: 500;
+    font-size: 2em;
+    line-height: 1.6;
+    min-height: 150px;
+}
+
+/* WORD ANIMATION */
+.word {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(15px);
+    transition: opacity 0.6s ease, filter 0.6s ease, transform 0.6s ease;
+}
+
+.word.show {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+}
+
+button {
+    margin-top: 30px;
+    padding: 12px 30px;
+    border-radius: 30px;
+    border: none;
+    font-size: 1em;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.nextBtn, #yesBtn {
+    background: #5a2a2a;
+    color: white;
+}
+
+.nextBtn:hover, #yesBtn:hover {
+    transform: scale(1.1);
+}
+
+#noBtn {
+    background: white;
+    color: #5a2a2a;
+    position: relative;
+}
+
+.floatingHeart {
+    position: absolute;
+    font-size: 18px;
+    opacity: 0.4;
+    animation: float 8s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+
+.spark {
+    position: absolute;
+    font-size: 20px;
+    animation: explode 1s ease forwards;
+}
+
+@keyframes explode {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0; transform: scale(3) translateY(-40px); }
+}
+
+#easterEgg {
+    position: absolute;
+    bottom: 10%;
+    width: 100%;
+    text-align: center;
+    font-size: 1.3em;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 2s ease, transform 2s ease;
+    color: #fff;
+    text-shadow: 0 0 15px rgba(255,255,255,0.8);
+}
+
+#easterEgg.show {
+    opacity: 1;
+    transform: scale(1);
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic">
+  <source src="your-song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="screen active" id="screen1">
+    <h1>Hey you mister…😗❤️ Can I steal your two minutes?</h1>
+    <button class="nextBtn" onclick="start()">Okay Pika ➜</button>
+</div>
+
+<div class="screen" id="screen2">
+    <h1>From school chaos to blooming college life…🌸 we grew up together.</h1>
+    <button class="nextBtn" onclick="nextScreen(3)">Next ➜</button>
+</div>
+
+<div class="screen" id="screen3">
+    <h1>Through teasing, laughing, annoying, caring ,supporting silently… you slowly became my person.</h1>
+    <button class="nextBtn" onclick="nextScreen(4)">Next ➜</button>
+</div>
+
+<div class="screen" id="screen4">
+    <h1>Somewhere in all that chaos… I fell for you. And I know we both fell for eachother by the time passing.</h1>
+    <button class="nextBtn" onclick="nextScreen(5)">Next ➜</button>
+</div>
+
+<div class="screen" id="screen5">
+    <h1>I may act dramatic sometimes and might not listen to you 😌 but choosing you? That’s the easiest decision I’ve ever made.And I will keep making the same decision each and everytime.</h1>
+    <button class="nextBtn" onclick="nextScreen(6)">Next ➜</button>
+</div>
+
+<div class="screen" id="screen6">
+    <h1>So Mr. Pragh… Will you be my Valentine? Would you like to be Pika's forever??💘</h1>
+    <button id="yesBtn" onclick="yesClick()">YES 💖</button>
+    <button id="noBtn" onmouseover="moveNo()">NO 😏</button>
+</div>
+
+<div class="screen" id="screen7">
+    <h1>I don’t just like you… I Love You. In every lifetime and I always will.</h1>
+</div>
+
+<div class="screen" id="screen8">
+    <h1>
+        I see my future smiling next to you.<br>
+        I feel home with you.<br><br>
+        I LOVE YOU ❤️. Truly.
+    </h1>
+</div>
+
+<div id="easterEgg">
+    You fell first… but I fell harder.<br>
+    And our love became stronger. ❤️<br>
+    You are my forever kareja!!!❣️😊
+</div>
+
+<script>
+
+let music = document.getElementById("bgMusic");
+
+function activateScreen(id) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    let screen = document.getElementById("screen" + id);
+    screen.classList.add("active");
+    animateWords(screen.querySelector("h1"));
+}
+
+function animateWords(element) {
+    let originalHTML = element.innerHTML;
+    let lines = originalHTML.split("<br>");
+    element.innerHTML = "";
+
+    let delay = 0;
+
+    lines.forEach(line => {
+
+        let lineDiv = document.createElement("div");
+        lineDiv.style.display = "block";
+
+        let words = line.trim().split(" ");
+
+        words.forEach(word => {
+            if(word !== ""){
+                let span = document.createElement("span");
+                span.classList.add("word");
+                span.innerHTML = word + "&nbsp;";
+                lineDiv.appendChild(span);
+
+                setTimeout(() => {
+                    span.classList.add("show");
+                }, delay);
+
+                delay += 180;
+            }
+        });
+
+        element.appendChild(lineDiv);
+    });
+}
+
+function start() {
+    music.play();
+    activateScreen(2);
+}
+
+function nextScreen(id) {
+    activateScreen(id);
+}
+
+function yesClick() {
+    sparkBurst();
+    activateScreen(7);
+
+    setTimeout(() => {
+        activateScreen(8);
+        setTimeout(() => {
+            document.getElementById("easterEgg").classList.add("show");
+        }, 3000);
+    }, 4500);
+}
+
+function moveNo() {
+    const btn = document.getElementById("noBtn");
+    btn.style.position = "absolute";
+    btn.style.left = Math.random() * 70 + "vw";
+    btn.style.top = Math.random() * 60 + "vh";
+}
+
+function sparkBurst() {
+    for (let i = 0; i < 15; i++) {
+        const spark = document.createElement("div");
+        spark.classList.add("spark");
+        spark.innerHTML = "✨";
+        spark.style.left = Math.random() * 100 + "vw";
+        spark.style.top = Math.random() * 100 + "vh";
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 1000);
+    }
+}
+
+function createHearts(){
+    const heart = document.createElement("div");
+    heart.classList.add("floatingHeart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(createHearts, 1500);
+
+window.onload = () => {
+    animateWords(document.querySelector("#screen1 h1"));
+};
+
+</script>
+
+</body>
+</html>
